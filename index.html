@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flor de Maria — Moda Feminina</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,500&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:#FAF8FF;color:#2E1F0F;overflow-x:hidden;line-height:1.6}
+:root{
+  --azul:#C5E0EE;--rosa:#EDD5DC;--lavanda:#D8C8E5;--fundo:#FAF8FF;
+  --ouro:#C8980E;--ouro-claro:#E5B830;--texto:#2E1F0F;--texto2:#6B5848;--branco:#FFFFFF;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;background:rgba(250,248,255,0.96);
+  backdrop-filter:blur(12px);padding:1rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:1000;border-bottom:1px solid rgba(197,224,238,0.4);
+  box-shadow:0 2px 20px rgba(197,224,238,0.2);
+}
+.logo{
+  font-family:'Dancing Script',cursive;font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,#A07808,#E5B830,#C8980E);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--texto2);text-decoration:none;transition:color 0.2s;font-weight:400;
+}
+.nav-links a:hover{color:var(--ouro)}
+.nav-cta{
+  background:linear-gradient(135deg,#C8980E,#E5B830);color:#fff;
+  padding:0.6rem 1.6rem;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+  border:none;cursor:pointer;border-radius:3px;transition:opacity 0.2s;
+  font-family:'Jost',sans-serif;font-weight:500;box-shadow:0 3px 12px rgba(200,152,14,0.3);
+}
+.nav-cta:hover{opacity:0.85}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;margin-top:0}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 5rem 5rem 4rem;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 25%,rgba(197,224,238,0.55) 0%,transparent 100%),
+    radial-gradient(ellipse 50% 45% at 85% 75%,rgba(216,200,229,0.4) 0%,transparent 100%),
+    radial-gradient(ellipse 40% 35% at 75% 10%,rgba(237,213,220,0.35) 0%,transparent 100%),
+    #FAF8FF;
+}
+.hero-left::before{
+  content:'✿';position:absolute;top:5.5rem;left:1.5rem;
+  font-size:1.6rem;color:var(--ouro);opacity:0.35;
+  text-shadow:18px 14px 0 rgba(229,184,48,0.25),34px 4px 0 rgba(200,152,14,0.18);
+}
+.hero-left::after{
+  content:'✿';position:absolute;bottom:2.5rem;right:2rem;
+  font-size:1.3rem;color:var(--ouro);opacity:0.3;
+}
+.hero-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--ouro);margin-bottom:1rem;font-weight:400}
+.hero-title{
+  font-family:'Dancing Script',cursive;font-size:5rem;font-weight:700;
+  line-height:0.95;margin-bottom:1.5rem;
+  background:linear-gradient(145deg,#A07808,#E5B830,#B08010);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:0.95rem;line-height:1.9;color:var(--texto2);max-width:360px;margin-bottom:2.5rem;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{
+  background:linear-gradient(135deg,#C8980E,#E5B830);color:#fff;
+  padding:0.9rem 2.4rem;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;
+  border:none;cursor:pointer;border-radius:3px;font-family:'Jost',sans-serif;font-weight:500;
+  transition:opacity 0.2s,transform 0.2s;box-shadow:0 4px 18px rgba(200,152,14,0.3);
+}
+.btn-gold:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-outline{
+  background:transparent;color:var(--ouro);padding:0.9rem 2rem;
+  font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;
+  border:1.5px solid var(--ouro);cursor:pointer;border-radius:3px;
+  font-family:'Jost',sans-serif;font-weight:400;transition:all 0.2s;
+}
+.btn-outline:hover{background:var(--ouro);color:#fff}
+.hero-right{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 75% 30%,rgba(237,213,220,0.65) 0%,transparent 100%),
+    radial-gradient(ellipse 50% 50% at 25% 70%,rgba(216,200,229,0.5) 0%,transparent 100%),
+    #FAF8FF;
+}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;min-height:100vh}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(250,248,255,0.15) 0%,transparent 30%)}
+.hero-badge{
+  position:absolute;bottom:3rem;left:2rem;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);
+  padding:1.2rem 1.5rem;border-radius:6px;
+  border:1px solid rgba(200,152,14,0.3);box-shadow:0 6px 24px rgba(197,224,238,0.4);
+}
+.hero-badge .num{font-family:'Dancing Script',cursive;font-size:2.5rem;font-weight:700;display:block;color:var(--ouro);line-height:1}
+.hero-badge .txt{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--texto2);margin-top:0.2rem}
+.hero-scroll{
+  position:absolute;bottom:2rem;right:50%;transform:translateX(50%);
+  font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--ouro);display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--ouro),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* STRIP */
+.strip{
+  background:linear-gradient(90deg,#B07808,#E5B830,#C8980E,#E5B830,#B07808);
+  color:#fff;padding:0.9rem 1rem;text-align:center;
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  display:flex;justify-content:center;gap:2.5rem;align-items:center;flex-wrap:wrap;
+}
+.strip-item{display:flex;align-items:center;gap:0.6rem}
+.strip-item svg{width:15px;height:15px;fill:rgba(255,255,255,0.85)}
+.strip strong{font-weight:500}
+.strip span{opacity:0.85}
+
+/* SECTIONS */
+.section{padding:5.5rem 3rem}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-tag{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--ouro);margin-bottom:0.5rem}
+.section-title{
+  font-family:'Dancing Script',cursive;font-size:3rem;font-weight:700;
+  background:linear-gradient(135deg,#A07808,#E5B830,#B08010);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;
+}
+.divider{width:50px;height:2px;margin:0.9rem auto 0;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+
+/* PRODUTOS */
+.products-bg{
+  background:
+    radial-gradient(ellipse 70% 50% at 5% 50%,rgba(197,224,238,0.3) 0%,transparent 100%),
+    radial-gradient(ellipse 60% 50% at 95% 50%,rgba(237,213,220,0.28) 0%,transparent 100%),
+    #FAF8FF;
+}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;max-width:1200px;margin:0 auto}
+.product-card{
+  background:#fff;border-radius:8px;overflow:hidden;cursor:pointer;
+  transition:transform 0.25s,box-shadow 0.25s;
+  box-shadow:0 2px 14px rgba(197,224,238,0.35);
+}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(197,224,238,0.5)}
+.product-img-wrap{position:relative;overflow:hidden;aspect-ratio:3/4}
+.product-img-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;transition:transform 0.4s ease;
+}
+.product-card:hover .product-img-wrap img{transform:scale(1.05)}
+.tag-novo{
+  position:absolute;top:0.8rem;left:0.8rem;
+  background:linear-gradient(135deg,#C8980E,#E5B830);
+  color:#fff;padding:0.25rem 0.7rem;font-size:0.62rem;
+  letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;font-weight:500;
+}
+.tag-sale{
+  position:absolute;top:0.8rem;left:0.8rem;
+  background:linear-gradient(135deg,#D04050,#E86070);
+  color:#fff;padding:0.25rem 0.7rem;font-size:0.62rem;
+  letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;font-weight:500;
+}
+.product-info{padding:1rem 1rem 1.2rem}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;color:var(--texto);margin-bottom:0.2rem;line-height:1.3}
+.product-desc{font-size:0.73rem;color:var(--texto2);margin-bottom:0.8rem;line-height:1.5}
+.product-footer{display:flex;justify-content:space-between;align-items:center;gap:0.5rem}
+.product-price{font-size:0.95rem;font-weight:500;color:var(--ouro)}
+.product-price .old{font-size:0.75rem;color:#B0A090;text-decoration:line-through;margin-left:0.3rem;font-weight:300;display:block;line-height:1}
+.btn-add{
+  background:linear-gradient(135deg,#C8980E,#E5B830);color:#fff;border:none;
+  padding:0.45rem 1rem;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;border-radius:2px;transition:opacity 0.2s;
+  font-family:'Jost',sans-serif;font-weight:500;white-space:nowrap;
+}
+.btn-add:hover{opacity:0.82}
+.ver-mais-wrap{text-align:center;margin-top:2.5rem}
+.btn-ver-mais{
+  background:transparent;color:var(--ouro);padding:0.85rem 2.5rem;
+  font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;
+  border:1.5px solid var(--ouro);cursor:pointer;border-radius:3px;
+  font-family:'Jost',sans-serif;transition:all 0.2s;
+}
+.btn-ver-mais:hover{background:var(--ouro);color:#fff}
+
+/* FEATURES */
+.features{
+  padding:4rem 3rem;
+  background:
+    radial-gradient(ellipse 80% 100% at 0% 50%,rgba(197,224,238,0.28) 0%,transparent 100%),
+    radial-gradient(ellipse 80% 100% at 100% 50%,rgba(237,213,220,0.25) 0%,transparent 100%),
+    rgba(255,255,255,0.6);
+  border-top:1px solid rgba(197,224,238,0.3);border-bottom:1px solid rgba(197,224,238,0.3);
+}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:960px;margin:0 auto;text-align:center}
+.feature{padding:1.5rem 1rem}
+.feature-icon{
+  width:54px;height:54px;margin:0 auto 1rem;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(200,152,14,0.1),rgba(229,184,48,0.18));
+  border-radius:50%;border:1px solid rgba(200,152,14,0.2);
+}
+.feature-icon svg{width:24px;height:24px;stroke:var(--ouro);fill:none;stroke-width:1.5}
+.feature-title{font-size:0.88rem;font-weight:500;margin-bottom:0.35rem;color:var(--texto)}
+.feature-desc{font-size:0.75rem;color:var(--texto2);line-height:1.65}
+
+/* BANNER MEIO */
+.banner-meio{
+  padding:5rem 3rem;text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 30%,rgba(197,224,238,0.55) 0%,transparent 100%),
+    radial-gradient(ellipse 55% 70% at 90% 70%,rgba(216,200,229,0.5) 0%,transparent 100%),
+    radial-gradient(ellipse 50% 60% at 50% 100%,rgba(237,213,220,0.4) 0%,transparent 100%),
+    #FAF8FF;
+}
+.banner-meio::before,.banner-meio::after{
+  content:'✿  ✿  ✿';position:absolute;color:var(--ouro);
+  opacity:0.18;font-size:1.2rem;letter-spacing:1.2rem;left:50%;transform:translateX(-50%);
+}
+.banner-meio::before{top:1.5rem}
+.banner-meio::after{bottom:1.5rem}
+.banner-titulo{
+  font-family:'Dancing Script',cursive;font-size:2.6rem;font-weight:700;
+  background:linear-gradient(135deg,#A07808,#E5B830,#B08010);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.8rem;
+}
+.banner-sub{font-size:0.95rem;color:var(--texto2);max-width:500px;margin:0 auto 2rem;line-height:1.8;font-weight:300}
+
+/* DEPOIMENTOS */
+.testimonials{padding:5.5rem 3rem;background:#fff}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1000px;margin:0 auto}
+.test-card{
+  padding:2rem;border-radius:8px;position:relative;overflow:hidden;
+  box-shadow:0 2px 18px rgba(197,224,238,0.3);
+}
+.test-card::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 15%,rgba(197,224,238,0.3) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 85%,rgba(237,213,220,0.28) 0%,transparent 60%),
+    #fff;
+  z-index:0;
+}
+.test-card>*{position:relative;z-index:1}
+.test-quote{font-size:3rem;line-height:0.8;color:var(--ouro);opacity:0.4;font-family:'Cormorant Garamond',serif;margin-bottom:0.5rem}
+.test-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.8;margin-bottom:1rem;color:var(--texto);font-weight:400}
+.test-stars{display:flex;gap:3px;margin-bottom:0.7rem}
+.star{width:13px;height:13px;background:linear-gradient(135deg,#C8980E,#E5B830);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.test-author{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ouro);font-weight:500}
+
+/* NEWSLETTER */
+.newsletter{
+  padding:5rem 3rem;text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 8% 30%,rgba(197,224,238,0.55) 0%,transparent 100%),
+    radial-gradient(ellipse 55% 65% at 92% 70%,rgba(216,200,229,0.5) 0%,transparent 100%),
+    radial-gradient(ellipse 50% 55% at 50% 90%,rgba(237,213,220,0.4) 0%,transparent 100%),
+    #FAF8FF;
+}
+.nl-deco{position:absolute;color:var(--ouro);opacity:0.18;font-size:5rem;pointer-events:none}
+.nl-deco.tl{top:-1rem;left:2rem}
+.nl-deco.br{bottom:-1rem;right:2rem;transform:rotate(180deg)}
+.nl-title{
+  font-family:'Dancing Script',cursive;font-size:3rem;font-weight:700;
+  background:linear-gradient(135deg,#A07808,#E5B830,#B08010);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:0.7rem;position:relative;
+}
+.nl-sub{font-size:0.9rem;color:var(--texto2);margin-bottom:2rem;line-height:1.8;position:relative}
+.nl-form{
+  display:flex;max-width:440px;margin:0 auto;
+  border-radius:4px;overflow:hidden;box-shadow:0 4px 24px rgba(197,224,238,0.4);position:relative;
+}
+.nl-input{
+  flex:1;padding:1rem 1.2rem;background:#fff;
+  border:1.5px solid rgba(200,152,14,0.25);border-right:none;
+  color:var(--texto);font-family:'Jost',sans-serif;font-size:0.88rem;outline:none;
+}
+.nl-input:focus{border-color:rgba(200,152,14,0.5)}
+.nl-input::placeholder{color:#C0B0A0}
+.nl-btn{
+  background:linear-gradient(135deg,#C8980E,#E5B830);color:#fff;border:none;
+  padding:1rem 1.6rem;font-size:0.76rem;letter-spacing:0.12em;text-transform:uppercase;
+  cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;transition:opacity 0.2s;white-space:nowrap;
+}
+.nl-btn:hover{opacity:0.86}
+.nl-privacidade{font-size:0.7rem;color:var(--texto2);margin-top:1rem;opacity:0.7;position:relative}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(135deg,#1E1208,#2E1A0A);
+  color:rgba(255,255,255,0.45);padding:2.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  font-size:0.72rem;letter-spacing:0.05em;
+}
+.footer-logo{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--ouro-claro);font-weight:700}
+.footer-links{display:flex;gap:1.8rem;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.footer-links a:hover{color:var(--ouro-claro)}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#FAF8FF}
+::-webkit-scrollbar-thumb{background:linear-gradient(#C8980E,#E5B830);border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Flor de Maria</div>
+  <ul class="nav-links">
+    <li><a href="#colecao">Colecao</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="nav-cta">Comprar Agora</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">&#10022; Nova Colecao &mdash; Primavera 2025 &#10022;</p>
+    <h1 class="hero-title">Moda que<br>floresce<br>em voce</h1>
+    <p class="hero-sub">Pecas femininas feitas com delicadeza e cuidado. Cada detalhe pensado para realcar sua beleza com conforto e elegancia.</p>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="document.getElementById('colecao').scrollIntoView({behavior:'smooth'})">Ver Colecao</button>
+      <button class="btn-outline" onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})">Saiba Mais</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="fotos/p3.jpg" alt="Regata Flor de Maria" loading="eager">
+    <div class="hero-overlay"></div>
+    <div class="hero-badge">
+      <span class="num">200+</span>
+      <span class="txt">Clientes Felizes</span>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>rolar</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item">
+    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    <span><strong>Frete Gratis</strong> acima de R$199</span>
+  </div>
+  <div class="strip-item">
+    <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span><strong>Qualidade</strong> garantida</span>
+  </div>
+  <div class="strip-item">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    <span><strong>Troca Gratis</strong> em ate 30 dias</span>
+  </div>
+  <div class="strip-item">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span><strong>Pagamento</strong> 100% seguro</span>
+  </div>
+</div>
+
+<section id="colecao" class="section products-bg">
+  <div class="section-header">
+    <p class="section-tag">&#10022; Colecao Primavera &#10022;</p>
+    <h2 class="section-title">Nossas favoritas</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <span class="tag-novo">Novo</span>
+        <img src="fotos/p1.jpg" alt="Regata Canelada Rose" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Regata Canelada Rose</h3>
+        <p class="product-desc">Decote quadrado &middot; Tecido premium</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 89,90</span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="fotos/p2.jpg" alt="Regata Canelada Vinho" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Regata Canelada Vinho</h3>
+        <p class="product-desc">Decote quadrado &middot; Cor marcante</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 89,90</span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <span class="tag-novo">Novo</span>
+        <img src="fotos/p3.jpg" alt="Regata Argola Rose" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Regata Argola Rose</h3>
+        <p class="product-desc">Detalhe argola dourada &middot; Exclusiva</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 99,90</span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <span class="tag-sale">-15%</span>
+        <img src="fotos/p4.jpg" alt="Regata Perola Vermelha" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Regata Perola Vermelha</h3>
+        <p class="product-desc">Perolas no decote &middot; Edicao especial</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 84,90 <span class="old">R$ 99,90</span></span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="fotos/p5.jpg" alt="Regata Pessego" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Regata Pessego</h3>
+        <p class="product-desc">Alcas largas &middot; Tom delicado</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 79,90</span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <span class="tag-novo">Novo</span>
+        <img src="fotos/p6.jpg" alt="T-Shirt Verde Oliva" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">T-Shirt Verde Oliva</h3>
+        <p class="product-desc">Manga curta &middot; Detalhe contorno</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 94,90</span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="fotos/p7.jpg" alt="Regata Preta Contorno" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Regata Preta Contorno</h3>
+        <p class="product-desc">Detalhe branco &middot; Classica e moderna</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 89,90</span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="fotos/p8.jpg" alt="Regata Menta" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Regata Menta</h3>
+        <p class="product-desc">Decote V &middot; Cor refrescante</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 84,90</span>
+          <button class="btn-add">Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="ver-mais-wrap">
+    <button class="btn-ver-mais">Ver Toda a Colecao</button>
+  </div>
+</section>
+
+<section id="sobre" class="features">
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <p class="feature-title">Entrega Rapida</p>
+      <p class="feature-desc">Receba em ate 5 dias uteis em todo o Brasil com rastreamento em tempo real</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <p class="feature-title">Qualidade Garantida</p>
+      <p class="feature-desc">Tecidos premium selecionados com rigor para seu conforto e durabilidade</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 10H2"/></svg></div>
+      <p class="feature-title">Pagamento Seguro</p>
+      <p class="feature-desc">Pix com desconto, cartao de credito ou boleto. Compra 100% protegida</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+      <p class="feature-title">Troca Sem Stress</p>
+      <p class="feature-desc">30 dias para trocar sem burocracia. Seu bem-estar e nossa prioridade</p>
+    </div>
+  </div>
+</section>
+
+<section class="banner-meio">
+  <p class="section-tag">&#10022; Nossa Missao &#10022;</p>
+  <h2 class="banner-titulo">Feito com amor para voce</h2>
+  <p class="banner-sub">Cada peca da Flor de Maria e escolhida com carinho para que voce se sinta linda, confortavel e confiante todos os dias. Porque voce merece se sentir especial.</p>
+  <button class="btn-gold" onclick="document.getElementById('colecao').scrollIntoView({behavior:'smooth'})">Explorar Colecao</button>
+</section>
+
+<section id="depoimentos" class="testimonials">
+  <div class="section-header">
+    <p class="section-tag">&#10022; Depoimentos &#10022;</p>
+    <h2 class="section-title">O que dizem nossas clientes</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-quote">&ldquo;</div>
+      <div class="test-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="test-text">As pecas sao lindas e chegaram super rapido. Amei a qualidade do tecido, vale cada centavo! Ja indiquei para todas as minhas amigas.</p>
+      <p class="test-author">&mdash; Ana Paula &middot; Natal/RN</p>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">&ldquo;</div>
+      <div class="test-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="test-text">Finalmente uma loja que combina estilo e conforto de verdade. Ja fiz tres compras e nao me arrependo de nenhuma!</p>
+      <p class="test-author">&mdash; Camila S. &middot; Fortaleza/CE</p>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">&ldquo;</div>
+      <div class="test-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="test-text">Atendimento incrivel e as roupas sao exatamente como nas fotos. Me sinto linda usando! Recomendo de olhos fechados.</p>
+      <p class="test-author">&mdash; Fernanda L. &middot; Recife/PE</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="newsletter">
+  <div class="nl-deco tl">&#10047;</div>
+  <div class="nl-deco br">&#10047;</div>
+  <h2 class="nl-title">Seja a primeira a saber</h2>
+  <p class="nl-sub">Cadastre-se e receba novidades, lancamentos exclusivos e <strong style="color:var(--ouro)">10% de desconto</strong> na sua primeira compra.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Digite seu e-mail">
+    <button class="nl-btn">Quero Desconto</button>
+  </div>
+  <p class="nl-privacidade">Sem spam. Cancele quando quiser.</p>
+</section>
+
+<footer>
+  <span class="footer-logo">Flor de Maria</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Politica de Troca</a>
+    <a href="#">Fale Conosco</a>
+  </div>
+  <span style="opacity:0.4">&copy; 2025 Flor de Maria &mdash; Todos os direitos reservados</span>
+</footer>
+
+</body>
+</html>
